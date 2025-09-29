@@ -1,0 +1,36 @@
+{
+  "batch_size": 64,
+  "epochs": 30,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "model_path": "saved_models/emotion_model.pth",
+  "data_path": "d:/project/archive/archive (3)",
+  "random_seed": 42,
+  "cutmix_prob": 0.5,
+  "mixup_prob": 0.5,
+  "beta": 1.0,
+  "dropout_rate": 0.5,
+  "validation_split": 0.2,
+  "num_workers": 4,
+  "scheduler": "cosine",
+  "warmup_epochs": 5,
+  "data_augmentation": {
+    "rotation": 15,
+    "horizontal_flip": true,
+    "brightness_jitter": 0.3,
+    "contrast_jitter": 0.3,
+    "saturation_jitter": 0.2,
+    "hue_jitter": 0.1
+  },
+  "model_architecture": "efficientnet_b0",
+  "early_stopping": {
+    "patience": 5,
+    "min_delta": 0.001
+  },
+  "performance": {
+    "mixed_precision": true,
+    "gradient_accumulation": 1,
+    "max_grad_norm": 1.0
+  }
+}

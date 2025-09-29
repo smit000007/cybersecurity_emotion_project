@@ -1,0 +1,72 @@
+{
+  "model_path": "saved_models/emotion_model.pth",
+  "class_mapping_path": "saved_models/class_to_idx.pth",
+  "frame_skip": 2,
+  "enable_async_processing": true,
+  "authentication_threshold": 0.7,
+  "risk_threshold": 0.8,
+  "session_timeout": 1800,
+  "log_level": "INFO",
+  "camera_settings": {
+    "width": 640,
+    "height": 480,
+    "fps": 30
+  },
+  "performance": {
+    "max_memory_usage": 512,
+    "enable_profiling": false
+  },
+  "authentication": {
+    "threshold": 0.7,
+    "risk_threshold": 0.8,
+    "reauth_interval": 300,
+    "buffer_size": 20,
+    "adaptive_threshold": true,
+    "grace_period": 60,
+    "context_weight": 0.2,
+    "temporal_weight": 0.3,
+    "emotion_weight": 0.5
+  },
+  "anomaly_detection": {
+    "threshold": 0.7,
+    "contamination": 0.1,
+    "window_size": 50,
+    "context_features": [
+      "time_of_day",
+      "day_of_week",
+      "session_duration",
+      "activity_count"
+    ],
+    "enable_ml": true,
+    "stat_sensitivity": 2.0,
+    "temporal_decay": 0.9,
+    "ensemble_weight": 0.6
+  },
+  "security_integration": {
+    "webhook_url": null,
+    "email_alerts": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "username": "",
+      "password": "",
+      "from_email": "",
+      "to_emails": []
+    },
+    "database_path": "security_logs.db",
+    "siem_integration": {
+      "enabled": false,
+      "endpoint": "",
+      "api_key": "",
+      "format": "json"
+    },
+    "alert_levels": {
+      "critical": ["email", "webhook", "siem"],
+      "high": ["webhook", "siem"],
+      "medium": ["webhook"],
+      "low": ["log_only"]
+    },
+    "log_retention_days": 30,
+    "enable_real_time_alerts": true
+  }
+}
